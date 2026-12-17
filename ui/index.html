@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="es">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Auditor Académico Crítico</title>
+    <link rel="stylesheet" href="/styles.css">
+</head>
+
+<body>
+    <header>
+        <h1>Auditor Académico Crítico</h1>
+        <p class="sub">Verifica citas contra CrossRef/OpenAlex, detecta sesgos y estima señales de IA.</p>
+    </header>
+    <main>
+        <section class="panel">
+            <h2>1 · Marco rector</h2>
+            <div class="grid">
+                <label>Carrera <input id="carrera" placeholder="Ej. Ingeniería en Sistemas"></label>
+                <label>Materia <input id="materia" placeholder="Ej. Metodología de la Investigación"></label>
+                <label>Título del trabajo <input id="titulo" placeholder="Ej. Impacto de la IA en la educación"></label>
+                <label>Género
+                    <select id="genero">
+                        <option value="investigacion">Investigación</option>
+                        <option value="ensayo">Ensayo</option>
+                        <option value="autoevaluacion">Autoevaluación</option>
+                        <option value="proyecto">Proyecto</option>
+                    </select>
+                </label>
+            </div>
+            <label class="full">Historial previo (opcional)
+                <textarea id="historial" rows="2" placeholder="Contexto de entregas anteriores..."></textarea>
+            </label>
+        </section>
+        <section class="panel">
+            <h2>2 · Texto a auditar</h2>
+            <textarea id="texto" rows="12" placeholder="Pega aquí tu texto académico (mínimo 50 caracteres)"></textarea>
+            <div class="acciones">
+                <button id="btn-auditar">Auditar</button>
+                <span id="estado"></span>
+            </div>
+        </section>
+        <section class="panel" id="panel-resultado" hidden>
+            <h2>3 · Reporte</h2>
+            <div id="reporte"></div>
+        </section>
+    </main>
+    <script src="/app.js"></script>
+</body>
+
+</html>
