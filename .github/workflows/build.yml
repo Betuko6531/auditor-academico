@@ -1,0 +1,40 @@
+name: Build EXE
+
+on:
+  push:
+    branches: [main, master]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Instalar dependencias
+        run: |
+          pip install fastapi "uvicorn[standard]" pydantic httpx pywebview Pillow pyinstaller
+
+      - name: Generar icono
+        run: python scripts\make_icon.py
+
+      - name: Empaquetar con PyInstaller
+        run: |
+          pyinstaller --noconfirm --clean --windowed --name "AuditorAcademico" --icon "assets\icon.ico" --add-data "ui;ui" --collect-all webview --collect-all pythonnet --collect-submodules uvicorn app.py
+
+      - name: Instalar Inno Setup
+        run: choco install innosetup -y
+
+      - name: Generar instalador
+        run: |
+          & "C:\Program Files (x86)\Inno Setup 6\ISCC.exe" installer.iss
+
+      - name: Subir resultado
+        uses: actions/upload-artifact@v4
+        with:
+          name: AuditorAcademico-Setup
+          path: dist\installer\AuditorAcademico-Setup.exe
